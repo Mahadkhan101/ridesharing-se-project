@@ -1,0 +1,24 @@
+digraph G {
+  rankdir=TB; nodesep=0.9; ranksep=0.55;
+  node [fontname="Arial", fontsize=12, shape=box, style="rounded,filled", fillcolor="#E8F1FB", width=1.3, height=0.55];
+  edge [fontname="Arial", fontsize=9.5, color="#333333"];
+  start [shape=circle, style=filled, fillcolor=black, label="", width=0.25, height=0.25, fixedsize=true];
+  end1 [shape=doublecircle, style=filled, fillcolor=black, label="", width=0.2, height=0.2, fixedsize=true];
+  end2 [shape=doublecircle, style=filled, fillcolor=black, label="", width=0.2, height=0.2, fixedsize=true];
+  Requested; Matched; Arriving; InProgress [label="In Progress"]; Completed; Paid [fillcolor="#DFF0DF"];
+  Cancelled [fillcolor="#FBE3E3"];
+  {rank=same; Arriving; Cancelled}
+  start -> Requested [label="passenger submits\nrequest"];
+  Requested -> Requested [label="driver rejects / timeout\n[offer to next driver]"];
+  Requested -> Matched [label="driver accepts\noffer"];
+  Matched -> Arriving [label="driver heads\nto pickup"];
+  Arriving -> InProgress [label="driver starts ride\nat pickup"];
+  InProgress -> InProgress [label="destination changed"];
+  InProgress -> Completed [label="driver ends ride\n/ calculate fare"];
+  Completed -> Paid [label="payment confirmed\n/ record transaction"];
+  Paid -> end1;
+  Requested -> Cancelled [label="passenger cancels or\nno vehicle found"];
+  Matched -> Cancelled [label="passenger or driver\ncancels [fee may apply]"];
+  Arriving -> Cancelled [label="cancel or\npassenger no-show"];
+  Cancelled -> end2;
+}

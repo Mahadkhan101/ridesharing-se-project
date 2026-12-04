@@ -1,0 +1,24 @@
+digraph G { rankdir=TB; nodesep=0.4; ranksep=0.45; node [shape=box, style="rounded,filled", fontname="Arial", fontsize=10, width=1.6]; edge [color="#333333"];
+S [label="Start", shape=circle, fillcolor="#DDDDDD", width=0.6, fixedsize=true]; T [label="End", shape=circle, fillcolor="#DDDDDD", width=0.6, fixedsize=true];
+A [fillcolor="#FBE3E3", penwidth=2.2, label=<<b>A</b>: Review M1/M2 and M3 brief<br/>te = 1.17 days<br/>ES 0.00 | EF 1.17<br/>LS 0.00 | LF 1.17<br/>slack 0.00>];
+B [fillcolor="#E8F1FB", penwidth=1, label=<<b>B</b>: Context diagram &amp; DFD<br/>te = 2.00 days<br/>ES 1.17 | EF 3.17<br/>LS 1.34 | LF 3.34<br/>slack 0.17>];
+C [fillcolor="#FBE3E3", penwidth=2.2, label=<<b>C</b>: Sequence diagrams<br/>te = 2.00 days<br/>ES 1.17 | EF 3.17<br/>LS 1.17 | LF 3.17<br/>slack 0.00>];
+D [fillcolor="#E8F1FB", penwidth=1, label=<<b>D</b>: State machine diagrams<br/>te = 1.17 days<br/>ES 1.17 | EF 2.34<br/>LS 2.00 | LF 3.17<br/>slack 0.83>];
+E [fillcolor="#E8F1FB", penwidth=1, label=<<b>E</b>: Architecture design<br/>te = 2.00 days<br/>ES 3.17 | EF 5.17<br/>LS 3.34 | LF 5.34<br/>slack 0.17>];
+F [fillcolor="#FBE3E3", penwidth=2.2, label=<<b>F</b>: Test plan &amp; test cases<br/>te = 2.17 days<br/>ES 3.17 | EF 5.34<br/>LS 3.17 | LF 5.34<br/>slack 0.00>];
+G [fillcolor="#E8F1FB", penwidth=1, label=<<b>G</b>: GitHub repository &amp; commits<br/>te = 1.17 days<br/>ES 1.17 | EF 2.34<br/>LS 5.34 | LF 6.51<br/>slack 4.17>];
+H [fillcolor="#FBE3E3", penwidth=2.2, label=<<b>H</b>: Project planning report<br/>te = 1.17 days<br/>ES 5.34 | EF 6.51<br/>LS 5.34 | LF 6.51<br/>slack 0.00>];
+I [fillcolor="#FBE3E3", penwidth=2.2, label=<<b>I</b>: Compile, review &amp; submit<br/>te = 1.17 days<br/>ES 6.51 | EF 7.68<br/>LS 6.51 | LF 7.68<br/>slack 0.00>];
+S -> A [color="#C0392B", penwidth=2.2];
+A -> B [];
+A -> C [color="#C0392B", penwidth=2.2];
+A -> D [];
+B -> E [];
+C -> F [color="#C0392B", penwidth=2.2];
+D -> F [];
+A -> G [];
+E -> H [];
+F -> H [color="#C0392B", penwidth=2.2];
+G -> I [];
+H -> I [color="#C0392B", penwidth=2.2];
+I -> T [color="#C0392B", penwidth=2.2]; }

@@ -1,0 +1,26 @@
+sequenceDiagram
+    autonumber
+    actor D as Driver
+    participant RS as Ride Service
+    participant FS as Fare Service
+    actor P as Passenger
+    participant PS as Payment Service
+    participant PG as Payment Gateway
+    participant DB as Transactions Database
+    D->>RS: End ride at destination
+    RS->>FS: calculateFare(rideId)
+    FS->>FS: distance x rate(ride type) x surge, split if shared
+    FS-->>RS: Final fare
+    RS-->>P: Show final fare (status = Completed)
+    P->>PS: Pay with card or wallet
+    PS->>PG: Payment request (amount, token)
+    alt Payment approved
+        PG-->>PS: Confirmation
+        PS->>DB: Record transaction (ride, amount, mode, time)
+        DB-->>PS: Saved
+        PS-->>P: Show receipt (status = Paid)
+        PS-->>D: Payment received notification
+    else Payment declined
+        PG-->>PS: Declined
+        PS-->>P: Payment failed, retry or choose another mode
+    end

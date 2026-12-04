@@ -1,0 +1,23 @@
+digraph G {
+  rankdir=LR; splines=true; nodesep=0.5; ranksep=1.6;
+  node [fontname="Arial", fontsize=11];
+  edge [fontname="Arial", fontsize=9, color="#333333"];
+  P [label="Passenger", shape=box, style=filled, fillcolor="#E8F1FB", width=1.4];
+  D [label="Driver", shape=box, style=filled, fillcolor="#E8F1FB", width=1.4];
+  A [label="Administrator", shape=box, style=filled, fillcolor="#E8F1FB", width=1.4];
+  PG [label="Payment\nGateway", shape=box, style=filled, fillcolor="#FFF3D6", width=1.4];
+  M [label="Maps Service", shape=box, style=filled, fillcolor="#FFF3D6", width=1.4];
+  S [label="0\nDynamic Ridesharing\n& Vehicle Allocation\nSystem", shape=circle, style=filled, fillcolor="#DFF0DF", width=2.2, fixedsize=true];
+  {rank=same; P; A}
+  {rank=same; D; PG; M}
+  P -> S [label="registration details, ride request,\nride type, cancellation, payment mode, rating"];
+  S -> P [label="fare estimate, ride status, driver location\n& ETA, notifications, receipt"];
+  A -> S [label="vehicle records (add/update/delete),\nmonitoring requests"];
+  S -> A [label="reports on passengers, drivers,\nvehicles and rides"];
+  S -> D [label="ride offers, passenger & route details,\nnavigation, notifications"];
+  D -> S [label="registration, availability, offer accept/reject,\nride status updates, location, rating"];
+  S -> PG [label="payment request,\ntransaction details"];
+  PG -> S [label="payment confirmation"];
+  S -> M [label="pickup & destination\ncoordinates"];
+  M -> S [label="route, distance, ETA,\nturn-by-turn directions"];
+}
