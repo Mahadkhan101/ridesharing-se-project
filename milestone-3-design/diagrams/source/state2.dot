@@ -1,0 +1,17 @@
+digraph G {
+  rankdir=TB; nodesep=1.0; ranksep=0.5;
+  node [fontname="Arial", fontsize=12, shape=box, style="rounded,filled", fillcolor="#E8F1FB", height=0.55];
+  edge [fontname="Arial", fontsize=10, color="#333333"];
+  start [shape=circle, style=filled, fillcolor=black, label="", width=0.25, height=0.25, fixedsize=true];
+  end [shape=doublecircle, style=filled, fillcolor=black, label="", width=0.2, height=0.2, fixedsize=true];
+  Off [label="Offline"]; Av [label="Online - Available", fillcolor="#DFF0DF"]; Of [label="Online - Offer Pending"]; Tr [label="Online - On Trip"];
+  start -> Off [label="driver logs in"];
+  Off -> Av [label="go online"];
+  Av -> Off [label="go offline"];
+  Av -> Of [label="ride offer received"];
+  Of -> Av [label="reject / timeout"];
+  Of -> Tr [label="accept offer"];
+  Tr -> Av [label="ride completed\nor cancelled"];
+  Off -> end [label="log out"];
+  Tr -> Tr [label="go offline\n[blocked until ride ends]"];
+}

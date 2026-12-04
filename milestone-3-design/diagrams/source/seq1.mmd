@@ -1,0 +1,28 @@
+sequenceDiagram
+    autonumber
+    actor P as Passenger
+    participant App as Passenger App
+    participant RS as Ride Service
+    participant MS as Matching Service
+    participant DB as Rides Database
+    actor D1 as Driver 1 (nearest)
+    actor D2 as Driver 2 (next nearest)
+    participant NS as Notification Service
+    P->>App: Enter pickup, destination, ride type
+    App->>RS: requestRide(pickup, dest, type)
+    RS->>RS: Validate location and ride type
+    RS->>DB: Save ride (status = Requested)
+    RS->>MS: findVehicle(rideId)
+    MS->>DB: Get online vehicles near pickup matching type
+    DB-->>MS: Vehicle list sorted by distance
+    MS->>D1: Send ride offer
+    alt Driver 1 rejects or does not respond in time
+        D1-->>MS: Reject / timeout
+        MS->>D2: Send ride offer to next nearest
+        D2-->>MS: Accept
+    end
+    MS->>DB: Assign vehicle, status = Matched
+    MS-->>RS: Matched (driver, vehicle, ETA)
+    RS->>NS: notify(rideId, Matched)
+    NS-->>App: Driver details and ETA
+    App-->>P: Show matched driver and live tracking
